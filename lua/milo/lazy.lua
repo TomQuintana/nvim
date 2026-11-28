@@ -24,4 +24,7 @@ require("lazy").setup({
   -- { import = "milo.plugins.ide-options.lsp" },
   -- { import = "milo.plugins.monorepo" },
   -- { import = "milo.plugins.ia" },
+}, {
+  -- auditar: :Lazy check → :Lazy log → `d` sobre un commit abre el diff en diffview
+  diff = { cmd = "diffview.nvim" },
 })

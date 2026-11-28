@@ -37,6 +37,9 @@ return {
       ensure_installed = {
         "prettier",
         "stylua",
+        "eslint_d", -- usado por nvim-lint (linters.lua)
+        "black", -- usado por conform (formatting.lua)
+        "isort", -- usado por conform (formatting.lua)
       },
     })
   end,

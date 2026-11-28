@@ -55,11 +55,23 @@ return {
         cterm_color = "65",
         name = "lin",
       },
-      ["makefile"] = {
+      ["Makefile"] = {
         icon = "",
         color = "#E56D15",
         cterm_color = "65",
         name = "Makefile",
+      },
+      ["yaml"] = {
+        icon = "",
+        color = "#CB171E",
+        cterm_color = "160",
+        name = "Yaml",
+      },
+      ["yml"] = {
+        icon = "",
+        color = "#CB171E",
+        cterm_color = "160",
+        name = "Yml",
       },
       -- ["ts"] = {
       --   icon = "",

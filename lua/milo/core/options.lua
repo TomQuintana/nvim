@@ -29,7 +29,8 @@ opt.smartindent = true
 opt.expandtab = true
 opt.shiftwidth = 2
 opt.softtabstop = 2
-opt.wrap = false -- No Wrap lines
+opt.wrap = true       -- Corta el texto y lo pasa a la línea de abajo
+opt.linebreak = true  -- No parte palabras a la mitad al hacer wrap
 
 opt.cursorline = true
 
