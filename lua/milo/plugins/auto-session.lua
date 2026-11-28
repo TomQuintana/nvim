@@ -1,5 +1,11 @@
 return {
   'rmagatti/auto-session',
+  keys = {
+    { "<leader>ss", ":AutoSession save ", desc = "Guardar sesión con nombre" },
+    { "<leader>sf", "<cmd>AutoSession search<CR>", desc = "Buscar/restaurar sesión" },
+    { "<leader>sd", "<cmd>AutoSession deletePicker<CR>", desc = "Borrar sesión" },
+  },
+  lazy = false,
   config = function()
     require('auto-session').setup({
       suppressed_dirs = { '~/', '~/Projects', '~/Downloads', '/' },

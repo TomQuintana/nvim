@@ -9,6 +9,25 @@ Minimalist Neovim config focused on simplicity and speed. Core principles:
 
 - **Snacks-first** — `folke/snacks.nvim` replaces Telescope as the unified picker for files, grep, LSP navigation, buffers, and explorer
 - **External git ops** — [lazygit](https://github.com/jesseduffield/lazygit) via `<leader>lg`, keeps Neovim focused on editing
+- **Kitty terminal** — panel splitting, navigation, and tab management handled by [Kitty](https://sw.kovidgoyal.net/kitty/); vim-tmux-navigator bridges Kitty splits with Neovim splits seamlessly
+
+## Terminal: Kitty
+
+All panel and tab management lives in Kitty, not inside Neovim.
+
+| Action | Key |
+|--------|-----|
+| New panel/split (cwd) | `cmd+d` |
+| Navigate panel left/right/up/down | `cmd+shift+h/l/k/j` |
+| Toggle maximize panel | `cmd+shift+enter` |
+| Resize panel | `cmd+←/→/↑/↓` |
+| Close panel | `cmd+shift+w` |
+| New tab (cwd) | `cmd+t` |
+| Close tab | `cmd+w` |
+| Go to tab 1-9 | `cmd+1-9` |
+| New OS window (cwd) | `cmd+n` |
+
+Neovim split navigation (`<C-h/j/k/l>`) is handled by **vim-tmux-navigator**, which works transparently across both Kitty splits and Neovim splits.
 
 ## Structure
 
