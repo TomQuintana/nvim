@@ -42,12 +42,18 @@ return {
 
   -- PLUGIN MANAGEMENT
   { key = "<leader>lz",  desc = "Open Lazy" },
+  { key = ":PluginAudit", desc = "Auditar plugins (último commit, BUILD, origen)" },
+  { key = ":Lazy check", desc = "Ver updates; luego :Lazy log y d = diff en diffview" },
+  { key = ":Lazy restore", desc = "Volver a las versiones de lazy-lock.json" },
 
   -- LSP - CODE NAVIGATION
-  { key = "fd",          desc = "Peek definition" },
-  { key = "gf",          desc = "Find references and definitions" },
+  { key = "gf",          desc = "Find references" },
   { key = "gd",          desc = "Go to definition" },
   { key = "K",           desc = "Show documentation" },
+  { key = "<leader>lo",  desc = "Outgoing calls" },
+  { key = "<leader>;",   desc = "Dropbar - Pick symbols in winbar" },
+  { key = "[;",          desc = "Dropbar - Start of current context" },
+  { key = "];",          desc = "Dropbar - Next context" },
 
   -- LSP - CODE ACTIONS & REFACTORING
   { key = "<leader>ca",  desc = "Code actions" },
@@ -60,9 +66,11 @@ return {
   { key = "<leader>le",  desc = "Show buffer diagnostics" },
   { key = "<leader>d",   desc = "Show cursor diagnostics" },
 
-  -- TELESCOPE - FILE BROWSER & SEARCH
-  { key = "<leader>fe",  desc = "Find .env files" },
-  { key = "<leader>ff",  desc = "Fuzzy find files in cwd" },
+  -- SNACKS - FILES & SEARCH
+  { key = "<leader>ff",  desc = "Find files in cwd" },
+  { key = "<leader>fr",  desc = "Recent files" },
+  { key = "<leader>fb",  desc = "Open buffers" },
+  { key = "<leader>fp",  desc = "Explorer (cwd)" },
   { key = "<leader>ts",  desc = "Find string in cwd (live grep)" },
   { key = "<leader>fc",  desc = "Find string under cursor in cwd" },
   { key = "<leader>td",  desc = "Find all todos" },
@@ -71,26 +79,59 @@ return {
   { key = "<leader>tr",  desc = "Show errors in all project" },
   { key = "<leader>tf",  desc = "Search function or methods in file" },
   { key = "<leader>gb",  desc = "Git branches with actions" },
+  { key = "<C-j>",       desc = "Picker - Next item" },
+  { key = "<C-k>",       desc = "Picker - Previous item" },
+  { key = "<C-d>",       desc = "Picker - Delete buffer" },
+
+  -- GREP TIPS (escribir dentro de <leader>ts)
+  { key = "texto",       desc = "Contiene el texto (minúsculas = ignora mayúsculas)" },
+  { key = "texto -- -w", desc = "Solo palabra completa" },
+  { key = "texto -- -w -s", desc = "Palabra completa y mayúsculas exactas" },
+  { key = "\btexto\b", desc = "Palabra completa (regex)" },
+  { key = "texto -- -g *.md", desc = "Solo en archivos que matcheen el glob" },
+
+  -- SESSIONS (auto-session, se guardan solas por carpeta con tabs)
+  { key = "<leader>as",  desc = "Guardar sesión con nombre" },
+  { key = "<leader>af",  desc = "Buscar/restaurar sesión" },
+  { key = "<leader>ad",  desc = "Borrar sesión" },
 
   -- GIT INTEGRATION
-  { key = "<leader>gg",  desc = "LazyGit" },
+  { key = "<leader>lg",  desc = "LazyGit" },
   { key = "<leader>gn",  desc = "Git - Next hunk" },
   { key = "<leader>gp",  desc = "Git - Previous hunk" },
-  { key = "<leader>co",  desc = "Git Conflict - Choose ours" },
-  { key = "<leader>ct",  desc = "Git Conflict - Choose theirs" },
-  { key = "<leader>cb",  desc = "Git Conflict - Choose both" },
-  { key = "<leader>c0",  desc = "Git Conflict - Choose none" },
-  { key = "]x",          desc = "Git Conflict - Next conflict" },
-  { key = "[x",          desc = "Git Conflict - Previous conflict" },
 
--- FORMATTING & LINTING
-  { key = "<leader>fa",  desc = "Format - All" },
-  { key = "<leader>l",   desc = "Linters" },
+  -- GITHUB (octo.nvim)
+  { key = "<leader>oi",  desc = "List GitHub Issues" },
+  { key = "<leader>op",  desc = "List GitHub PullRequests" },
+  { key = "<leader>od",  desc = "List GitHub Discussions" },
+  { key = "<leader>on",  desc = "List GitHub Notifications" },
+  { key = "<leader>os",  desc = "Search GitHub" },
+
+  -- PR REVIEW (neo-reviewer)
+  { key = "<leader>rr",  desc = "Review PR" },
+  { key = "<leader>rd",  desc = "Review local diff" },
+  { key = "<leader>rq",  desc = "Close review" },
+  { key = "<leader>rs",  desc = "Sync review" },
+  { key = "<leader>rc",  desc = "Add comment (n / v)" },
+  { key = "<leader>rv",  desc = "View comment thread" },
+  { key = "<leader>ro",  desc = "Toggle old code" },
+  { key = "<leader>rf",  desc = "File picker" },
+  { key = "<leader>ri",  desc = "Toggle AI summary" },
+  { key = "<leader>rA",  desc = "Ask AI about code" },
+  { key = "<leader>ra",  desc = "Approve PR" },
+  { key = "<leader>rx",  desc = "Request changes" },
+
+  -- FORMATTING & LINTING
+  { key = "<leader>fa",  desc = "Format file or range" },
+  { key = "<leader>ll",  desc = "Trigger linting" },
 
   -- COMPLETION (Insert mode)
   { key = "<C-k>",       desc = "Previous suggestion (insert mode)" },
   { key = "<Tab>",       desc = "Next suggestion (insert mode)" },
   { key = "<C-Space>",   desc = "Show completion suggestions (insert mode)" },
+  { key = "<C-e>",       desc = "Close completion menu (insert mode)" },
+  { key = "<C-b>",       desc = "Scroll docs up (insert mode)" },
+  { key = "<C-f>",       desc = "Scroll docs down (insert mode)" },
   { key = "<CR>",        desc = "Confirm selection (insert mode)" },
 
   -- DIFFVIEW (Git diff viewer)
@@ -106,29 +147,22 @@ return {
   { key = "<leader>b",   desc = "Diffview - Toggle files panel" },
   { key = "g<C-x>",      desc = "Diffview - Cycle layout" },
 
-  -- NEO-TREE FILE EXPLORER
-  { key = "<leader>ee",  desc = "Neo-tree - Toggle sidebar" },
-  { key = "<leader>ef",  desc = "Neo-tree - Reveal current file" },
-  { key = "<leader>eg",  desc = "Neo-tree - Git status" },
-  { key = "<leader>eb",  desc = "Neo-tree - Buffers" },
-
-  -- KEYMAPS HELPER
+  -- KEYMAPS HELPER & NOTES
   { key = "<leader>hk",  desc = "Keymaps Helper" },
+  { key = "<leader>nd",  desc = "Notas del día (Obsidian)" },
 
   -- NVIM TAB MANAGEMENT
   { key = "<leader>tn",  desc = "New tab" },
   { key = "<leader>tx",  desc = "Close tab" },
-  { key = "<Tab>",       desc = "Next tab" },
-  { key = "<S-Tab>",     desc = "Previous tab" },
-  { key = "<leader>1",   desc = "Go to tab 1" },
-  { key = "<leader>2",   desc = "Go to tab 2" },
-  { key = "<leader>3",   desc = "Go to tab 3" },
-  { key = "<leader>4",   desc = "Go to tab 4" },
-  { key = "<leader>5",   desc = "Go to tab 5" },
-  { key = "<leader>6",   desc = "Go to tab 6" },
-  { key = "<leader>7",   desc = "Go to tab 7" },
-  { key = "<leader>8",   desc = "Go to tab 8" },
-  { key = "<leader>9",   desc = "Go to tab 9" },
+  { key = "]t",          desc = "Next tab" },
+  { key = "[t",          desc = "Previous tab" },
+
+  -- SHELL (zsh)
+  { key = "vf [dir]",    desc = "Buscar archivo con fzf y abrir en nvim" },
+  { key = "cdf [dir]",   desc = "Buscar carpeta con fzf y hacer cd" },
+  { key = "<C-t>",       desc = "fzf - Pegar path de archivo" },
+  { key = "<M-c>",       desc = "fzf - cd a carpeta" },
+  { key = "nvim-backup", desc = "Backup de la config en ~/nvim-backups" },
 
   -- KITTY TERMINAL - TABS
   { key = "<cmd+t>",          desc = "Kitty - New tab (cwd)" },

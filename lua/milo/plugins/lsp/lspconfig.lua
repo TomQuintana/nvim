@@ -5,7 +5,7 @@ return {
   dependencies = {
     "hrsh7th/cmp-nvim-lsp",
     { "antosha417/nvim-lsp-file-operations", config = true },
-    { "folke/lazydev.nvim",                  ft = "lua", opts = {} },
+    { "folke/lazydev.nvim",                  ft = "lua", opts = { library = { { path = "snacks.nvim", words = { "Snacks" } } } } },
   },
   config = function()
     vim.diagnostic.config({

@@ -8,14 +8,11 @@ return {
     "saadparwaiz1/cmp_luasnip", -- for autocompletion
     "rafamadriz/friendly-snippets", -- useful snippets
     "onsails/lspkind.nvim", -- vs-code like pictograms
-    { "zbirenbaum/copilot-cmp", dependencies = "zbirenbaum/copilot.lua" }, -- copilot en el menú de cmp
   },
   config = function()
     local cmp = require("cmp")
     local luasnip = require("luasnip")
     local lspkind = require("lspkind")
-
-    require("copilot_cmp").setup()
 
     -- Load vscode-style snippets from installed plugins (e.g., friendly-snippets)
     require("luasnip.loaders.from_vscode").lazy_load()
@@ -45,7 +42,6 @@ return {
       }),
       -- Sources for autocompletion
       sources = cmp.config.sources({
-        { name = "copilot" },
         { name = "nvim_lsp" },
         { name = "luasnip" }, -- snippets
         { name = "buffer" }, -- text within current buffer

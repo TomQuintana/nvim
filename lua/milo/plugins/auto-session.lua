@@ -1,9 +1,10 @@
 return {
   'rmagatti/auto-session',
   keys = {
-    { "<leader>ss", ":AutoSession save ", desc = "Guardar sesión con nombre" },
-    { "<leader>sf", "<cmd>AutoSession search<CR>", desc = "Buscar/restaurar sesión" },
-    { "<leader>sd", "<cmd>AutoSession deletePicker<CR>", desc = "Borrar sesión" },
+    -- <leader>a (auto-session): <leader>s ya es "next buffer"
+    { "<leader>as", ":AutoSession save ", desc = "Guardar sesión con nombre" },
+    { "<leader>af", "<cmd>AutoSession search<CR>", desc = "Buscar/restaurar sesión" },
+    { "<leader>ad", "<cmd>AutoSession deletePicker<CR>", desc = "Borrar sesión" },
   },
   lazy = false,
   config = function()

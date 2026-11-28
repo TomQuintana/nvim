@@ -15,28 +15,16 @@ return {
     end
 
     conform.setup({
-      formatters = {
-        ruff_format = { -- Define ruff_format manualmente
-          command = "ruff",
-          args = { "format", "--stdin-filename", "$FILENAME" },
-        },
-      },
       formatters_by_ft = {
         javascript = { "prettier" },
         typescript = { "prettier" },
         -- ... otros lenguajes ...
-        python = function(bufnr)
-          local formatters = {}
-          if has_config({ "ruff.toml", "pyproject.toml" }) then
-            table.insert(formatters, "ruff_format")
+        -- ruff reemplaza isort (organize_imports) y black (format)
+        python = function()
+          if has_config({ "ruff.toml", ".ruff.toml", "pyproject.toml" }) then
+            return { "ruff_organize_imports", "ruff_format" }
           end
-          if has_config({ ".isort.cfg", "pyproject.toml" }) then
-            table.insert(formatters, "isort")
-          end
-          if has_config({ "pyproject.toml" }) then
-            table.insert(formatters, "black")
-          end
-          return formatters
+          return {}
         end,
       },
     })

@@ -5,16 +5,6 @@ return {
   config = function()
     local lint = require("lint")
 
-    local function pylint_condition()
-      local files = { ".pylintrc" , "pylint.json", ".ruff.toml" }
-      for _, file in ipairs(files) do
-        if vim.fn.filereadable(file) == 1 then
-          return true
-        end
-      end
-      return false
-    end
-
     local function eslint_d_conditions()
       local files = { ".eslintrc.js", ".eslintrc.cjs", ".eslintrc.json", ".eslintrc", ".eslintrc.js", }
       for _, file in ipairs(files) do
@@ -39,7 +29,7 @@ return {
       group = lint_augroup,
       callback = function()
         -- Utiliza eslint_d_conditions para determinar si deberías correr el linter
-        if eslint_d_conditions() or pylint_condition() then
+        if eslint_d_conditions() then
           lint.try_lint()
         else
           -- No hay archivos de configuración ESLint, no ejecutes el linter
