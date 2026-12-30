@@ -5,12 +5,17 @@ return {
   config = function()
     require('gitsigns').setup()
 
-    local keymap = vim.keymap
+    local gs = require("gitsigns")
+    local function map(lhs, rhs, desc)
+      vim.keymap.set("n", lhs, rhs, { desc = desc })
+    end
 
-    keymap.set("n", "<leader>gn", "<cmd>Gitsigns next_hunk<cr>", { desc = "Fuzzy find files in cwd" })
-
-    keymap.set("n", "<leader>gp", "<cmd>Gitsigns prev_hunk<cr>", { desc = "Fuzzy find files in cwd" })
-    --keymap.set("n", "<leader>gb", "<cmd>Gitsigns toggle_current_line_blame<cr>", { desc = "Fuzzy find files in cwd" })
+    map("<leader>gn", function() gs.nav_hunk("next") end, "Git: siguiente hunk")
+    map("<leader>gp", function() gs.nav_hunk("prev") end, "Git: hunk anterior")
+    map("<leader>gv", gs.preview_hunk, "Git: ver hunk")
+    map("<leader>ga", gs.stage_hunk, "Git: stage/unstage hunk")
+    map("<leader>gr", gs.reset_hunk, "Git: descartar hunk")
+    map("<leader>gl", function() gs.blame_line({ full = true }) end, "Git: blame de la línea")
   end
 
 }

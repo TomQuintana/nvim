@@ -70,6 +70,8 @@ return {
   { key = "<leader>ff",  desc = "Find files in cwd" },
   { key = "<leader>fr",  desc = "Recent files" },
   { key = "<leader>fb",  desc = "Open buffers" },
+  { key = "<leader>fe",  desc = "Oil - Editar carpeta (g? ayuda, - subir, :w aplica)" },
+  { key = "<leader>fT",  desc = "Árbol del proyecto (3 niveles)" },
   { key = "<leader>fp",  desc = "Explorer (cwd)" },
   { key = "<leader>ts",  desc = "Find string in cwd (live grep)" },
   { key = "<leader>fc",  desc = "Find string under cursor in cwd" },
@@ -99,6 +101,27 @@ return {
   { key = "<leader>lg",  desc = "LazyGit" },
   { key = "<leader>gn",  desc = "Git - Next hunk" },
   { key = "<leader>gp",  desc = "Git - Previous hunk" },
+  { key = "<leader>gv",  desc = "Git - Ver hunk" },
+  { key = "<leader>ga",  desc = "Git - Stage/unstage hunk" },
+  { key = "<leader>gs",  desc = "Git - Status: archivos cambiados" },
+  { key = "<leader>gh",  desc = "Git - Diff: todos los hunks" },
+  { key = "<leader>gr",  desc = "Git - Descartar hunk" },
+  { key = "<leader>gl",  desc = "Git - Blame de la línea" },
+
+  -- OIL (dentro de <leader>fe)
+  { key = "<CR>",  desc = "Oil - Entrar / abrir" },
+  { key = "-",  desc = "Oil - Subir de carpeta" },
+  { key = ":w",  desc = "Oil - Aplicar cambios (crear, renombrar, mover, borrar)" },
+  { key = "<C-v>",  desc = "Oil - Abrir en split vertical" },
+  { key = "<C-s>",  desc = "Oil - Abrir en split horizontal" },
+  { key = "g.",  desc = "Oil - Mostrar/ocultar dotfiles" },
+  { key = "R",  desc = "Oil - Refrescar" },
+  { key = "g?",  desc = "Oil - Ayuda" },
+  { key = "q",  desc = "Oil - Cerrar" },
+
+  -- GIT STATUS / DIFF (dentro de <leader>gs y <leader>gh)
+  { key = "<Tab>",  desc = "Stage/unstage" },
+  { key = "<C-r>",  desc = "Descartar cambios (pide confirmación)" },
 
   -- GITHUB (octo.nvim)
   { key = "<leader>oi",  desc = "List GitHub Issues" },

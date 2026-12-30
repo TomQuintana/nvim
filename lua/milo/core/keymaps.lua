@@ -79,10 +79,12 @@ keymap.set("n", "<leader>le", function() Snacks.picker.diagnostics_buffer() end,
 -- ================================
 keymap.set("n", "<leader>tf", function() Snacks.picker.lsp_symbols() end, { desc = "Search function or methods in file" })
 keymap.set("n", "<leader>gb", function() Snacks.picker.git_branches() end, { desc = "Git branches with actions" })
+keymap.set("n", "<leader>gs", function() Snacks.picker.git_status() end, { desc = "Git status (archivos)" })
+keymap.set("n", "<leader>gh", function() Snacks.picker.git_diff() end, { desc = "Git diff (hunks)" })
 --keymap.set("n", "<leader>fb", function() Snacks.picker.explorer({ cwd = vim.fn.expand("%:p:h") }) end, { desc = "Explorer (current file dir)" })
 keymap.set("n", "<leader>fp", function() Snacks.picker.explorer() end, { desc = "Explorer (cwd)" })
 
-keymap.set("n", "<leader>hk", "<cmd>lua require('milo.keymaps_window').open_keymaps_window()<CR>", { desc = "Keymaps Helper" })
+keymap.set("n", "<leader>hk", function() Snacks.picker.keymaps({ layout = { preset = "ivy" } }) end, { desc = "Keymaps Helper" })
 
 vim.keymap.set('n', '<leader>nd', function()
   local buf = vim.api.nvim_create_buf(false, true)
